@@ -3,13 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>這週有人來敲門</title>
+<title>ESG 會客室｜測測企業的永續準備度</title>
+<!-- og -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ESG 會客室">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="ESG 會客室｜測測企業的永續準備度">
+<meta property="og:description" content="一起來測測企業的永續準備度，看看哪個代表字最能凸顯公司的永續價值。">
+<meta property="og:url" content="https://fraser-chiu.github.io/qia_v1201/">
+<meta property="og:image" content="https://fraser-chiu.github.io/qia_v1201/s/home.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ESG 會客室｜測測企業的永續準備度">
+<meta name="twitter:description" content="一起來測測企業的永續準備度，看看哪個代表字最能凸顯公司的永續價值。">
+<meta name="twitter:image" content="https://fraser-chiu.github.io/qia_v1201/s/home.jpg">
+<!-- /og -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday, warm but credible (B Lab: positive, inclusive, credible)
    IDEA a tear-off day calendar: each page announces who visits; the weekend page leads to the result
-   PICTURE Fraser's day card: yellow band, torn paper strip, B Lab logo, 週/day circles, 宜拜訪, big name, geometric figure in front
+   PICTURE day card: yellow band, torn paper strip, B Lab logo, 週/day circles, 宜拜訪, big name, geometric figure in front
    COLOUR warm grey ground, #F1F1F1 paper, B Lab Yellow #FFC20E, black, Red-900 #8C1D20, Red-700 hearts
    TYPE Noto Sans TC 900 titles, Noto Sans TC everywhere (one typeface)
    LAYOUT one phone column (max 440px); full-bleed cards between days; week strip on stage and questions */
@@ -22,7 +38,8 @@ img{max-width:100%}
 .app{max-width:440px;min-height:100%;margin:0 auto;background:var(--bg);display:flex;flex-direction:column}
 .cal{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 16px 10px}
 .cal-h{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute);margin-bottom:8px}
-.cal-h b{color:var(--ink);font-size:15px}
+.cal-h b{color:var(--ink);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-right:8px}
+.cal-h span{white-space:nowrap}
 .days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 .day{border-radius:10px;padding:6px 2px 7px;text-align:center;background:var(--soft);font-size:12px;line-height:1.3;color:var(--mute);border:1px solid transparent;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .day i{display:block;font-style:normal;font-weight:700;font-size:15px;color:var(--ink)}
@@ -103,7 +120,7 @@ h3{font-size:18px;margin:28px 0 10px;font-weight:900}
 @keyframes sway{0%,100%{transform:rotate(0)}50%{transform:rotate(1.5deg)}}
 .stagefig.bye img{animation:walk .8s ease-in forwards}
 @keyframes walk{to{transform:translateX(170px);opacity:0}}
-.dlg{position:relative;margin-top:18px;background:#000;color:#fff;border-radius:14px;padding:22px 18px 26px;cursor:pointer;opacity:0;transform:translateY(10px);transition:opacity .35s,transform .35s;box-shadow:0 0 0 3px var(--bg),0 0 0 5.5px #000}
+.dlg{position:relative;margin-top:18px;background:#3b3b3b;color:#fff;border-radius:14px;padding:22px 18px 26px;cursor:pointer;opacity:0;transform:translateY(10px);transition:opacity .35s,transform .35s;box-shadow:0 0 0 3px var(--bg),0 0 0 5.5px #000}
 :root[data-theme=dark] .dlg{box-shadow:0 0 0 3px var(--bg),0 0 0 5.5px var(--y)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .dlg{box-shadow:0 0 0 3px var(--bg),0 0 0 5.5px var(--y)}}
 .dlg.show{opacity:1;transform:none}
@@ -138,13 +155,14 @@ h3{font-size:18px;margin:28px 0 10px;font-weight:900}
 .flap{position:absolute;z-index:4;overflow:visible;pointer-events:none;transform-origin:0 100%}
 .dc.fly{transform-origin:0 100%;animation:fly .65s cubic-bezier(.5,0,.75,.4) forwards}
 @keyframes fly{0%{transform:none}30%{transform:translate(4%,-3%) rotate(3deg) skewY(-1.5deg)}100%{transform:translate(115%,-22%) rotate(16deg) skewY(2deg);opacity:.9}}
-/* stage layout (Fraser's mock): figure large on the left, narration to its right, dialogue overlapping below */
+/* stage layout : figure large on the left, narration to its right, dialogue overlapping below */
 #s-stage{padding:0 20px 20px;overflow:hidden;overflow:clip;background:#F5EEE3;color:#000;--ring:#F5EEE3}
 .scene2{position:relative;flex:1;min-height:clamp(330px,52vh,470px);display:flex;align-items:center;justify-content:flex-end}
 .scene2 img{position:absolute;left:auto;right:calc(var(--cols,3) * clamp(17px,4.9vw,20px) * 1.75 + 12px);bottom:-60px;height:clamp(300px,47vh,420px);width:auto;max-width:none;z-index:1;transform-origin:50% 100%;animation:figin .7s cubic-bezier(.25,1.2,.4,1) both}
 .scene2 .nar{position:absolute;z-index:2;right:6px;top:clamp(16px,4vh,36px);margin:0;writing-mode:vertical-rl;text-orientation:mixed;line-break:strict;font-family:"Noto Sans TC",sans-serif;font-weight:900;font-size:clamp(17px,4.9vw,20px);line-height:1.75;letter-spacing:.1em;max-height:calc(100% - 30px)}
 .scene2 .nar span{display:block}
-#s-stage .dlg{z-index:3;margin-top:0;box-shadow:0 0 0 3px var(--ring),0 0 0 5.5px #000}
+#s-stage{position:relative;padding-bottom:150px}
+#s-stage .dlg{position:absolute;left:20px;right:20px;bottom:22px;z-index:3;margin-top:0;box-shadow:0 0 0 3px var(--ring),0 0 0 5.5px #000}
 /* crossing scene (pre-result page) */
 #s-wk{padding:0 0 24px}
 .cross{position:relative;height:clamp(440px,66vh,600px);background:#E0DAD3;overflow:hidden;color:#000}
@@ -163,11 +181,13 @@ h3{font-size:18px;margin:28px 0 10px;font-weight:900}
 .zebra i:nth-child(6){clip-path:polygon(62.30% 0,66.50% 0,83.60% 100%,74.40% 100%)}
 .zebra i:nth-child(7){clip-path:polygon(69.50% 0,73.70% 0,98.10% 100%,88.90% 100%)}
 .repbox.mini2{width:120px;margin:0}
-.repbox{position:relative;width:min(80%,330px);margin:0 auto;aspect-ratio:4267/7436;container-type:inline-size}
+.repbox{position:relative;width:min(80%,330px);margin:0 auto;aspect-ratio:900/1678;container-type:inline-size}
 .repbox .calimg{position:absolute;inset:0;width:100%;height:100%}
-.rep-title{position:absolute;left:0;right:0;top:22.6%;margin:0;text-align:center;color:#8C1D20;font-weight:900;font-size:7.4cqw;letter-spacing:.18em}
-.rep-char{position:absolute;left:19.45%;width:61.2%;top:30.12%;height:35.11%;display:grid;place-items:center;color:#A3200F;font-weight:900;font-size:46cqw;line-height:1}
-.rep-name{position:absolute;left:19.45%;width:61.2%;top:68.67%;height:6.72%;display:grid;place-items:center;margin:0;font-weight:900;color:#000;white-space:nowrap;overflow:hidden;font-size:min(6.2cqw,calc(54cqw / var(--n,8)));letter-spacing:0}
+.rep-title{position:absolute;left:0;right:0;top:25.78%;margin:0;text-align:center;color:#8C1D20;font-weight:900;font-size:7.4cqw;letter-spacing:.18em}
+.rep-char{position:absolute;left:16.3%;width:68.2%;top:33.78%;height:36.6%;display:grid;place-items:center;color:#A3200F;font-weight:900;font-size:51cqw;line-height:1}
+.rep-name{position:absolute;left:16.3%;width:68.2%;top:73.98%;height:7.0%;display:grid;place-items:center;margin:0;font-weight:900;color:#000;white-space:nowrap;overflow:hidden;font-size:min(6.8cqw,calc(60cqw / var(--n,8)));letter-spacing:0}
+.rep-desc{position:absolute;left:16.3%;width:68.2%;top:82.58%;margin:0;text-align:center;font-size:3.6cqw;line-height:1.55;font-weight:700;color:#333}
+.rep-logo{position:absolute;left:9.5%;top:17.98%;height:6.9%;width:auto}
 .rep-tags{position:absolute;left:41%;right:18%;top:80.2%;display:flex;flex-direction:column;align-items:flex-start;gap:2cqw}
 .rep-tags span{background:#000;color:#fff;border-radius:999px;padding:.6cqw 3.4cqw;font-size:3.8cqw;font-weight:900;white-space:nowrap}
 /* calendar image card (calendar_v1201): content sits on the paper area, measured from the artwork */
@@ -199,7 +219,18 @@ h3{font-size:18px;margin:28px 0 10px;font-weight:900}
 .repbox .rep-char{font-family:"GenRyuMinHeavy","Noto Serif TC",serif;font-weight:900;line-height:1;display:flex;align-items:center;justify-content:center}
 .repbox .rep-char span{display:block;line-height:1}
 .repbox .rep-char{padding-top:.156em;box-sizing:border-box}
-.rcard.reveal .rep-char span{animation:unblur 2.4s .4s cubic-bezier(.3,.1,.3,1) both}
+.rcard.reveal .rep-char span{animation:unblur 2.4s 1.75s cubic-bezier(.3,.1,.3,1) both}
+.rcard .repbox{perspective:1400px}
+.repbox .flipsheet{position:absolute;left:0;right:0;top:11.7%;bottom:0;background:url("img/rep-blank2.webp") center top/100% 100% no-repeat;z-index:4;pointer-events:none;opacity:0}
+.dc .flap{overflow:visible}
+.dc.still .page{top:15.4%;padding-top:15.9cqw;box-shadow:inset 0 6px 6px -5px rgba(0,0,0,.18)}
+.dc.still .page .logo{top:14.9cqw}
+.repbox .flipflap{position:absolute;left:0;right:0;top:11.7%;bottom:0;z-index:5;pointer-events:none;overflow:visible}
+.rcard.reveal .flipsheet{opacity:1}
+.flipsheet .fs-logo{position:absolute;left:9.5%;top:7.1%;height:7.8%;width:auto}
+.flipsheet .fs-cover{position:absolute;left:0;right:0;top:26%;display:flex;flex-direction:column;align-items:center}
+.flipsheet .fs-cover img{width:72%;height:auto}
+.flipsheet .fs-tag{margin:6cqw 0 0;font-size:5.8cqw;color:#000}
 @keyframes unblur{from{opacity:0;filter:blur(14px);transform:scale(1.04)}to{opacity:1;filter:blur(0);transform:none}}
 /* course banner */
 .course{display:block;margin-top:22px;border-radius:16px;overflow:hidden;text-decoration:none;color:#000;background:#fff;border:2px solid #000}
@@ -214,18 +245,116 @@ h3{font-size:18px;margin:28px 0 10px;font-weight:900}
 .course .meta2 span{font-size:13px;color:#414141}
 .course:hover .play{transform:scale(1.06)}
 .course:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+.sbubs{position:absolute;z-index:2;pointer-events:none}
+.sbubs .hbub{width:44px}
+.scene2 .sbubs .hbub img{position:static;right:auto;bottom:auto;left:auto;height:auto;width:100%;max-width:100%;z-index:auto;transform-origin:20% 100%;animation:bubpop 8s var(--d) infinite}
+.lead .optl{font-weight:400;color:var(--mute);margin-left:2px;font-size:13px}
+.fld.bad select{border-color:#C62828;box-shadow:0 0 0 1px #C62828}
+/* intro pages under the home sheet */
+.home-top{position:absolute;left:0;right:0;top:11.56%;bottom:0;background:url("img/home-sheet.webp") center top/100% 100% no-repeat;z-index:3}
+.home-top .home-in{top:6.7%;bottom:3.4%}
+.home-flap{position:absolute;left:0;right:0;top:11.56%;bottom:0;width:100%;height:88.44%;z-index:4;pointer-events:none;overflow:visible}
+.home.torn .home-top,.home.torn .home-flap{visibility:hidden}
+.home-under{position:absolute;left:0;right:0;top:17.5%;bottom:3%;display:flex;flex-direction:column;align-items:center;padding:0 7cqw}
+.home-under .home-logo{margin-left:2cqw}
+.ip{width:100%;display:flex;flex-direction:column;align-items:center;margin-top:5cqw}
+.ip[hidden]{display:none}
+.idlg{position:relative;width:100%;box-sizing:border-box;background:#3b3b3b;color:#fff;border-radius:14px;padding:20px 18px 22px;box-shadow:0 0 0 3px #f1f1f1,0 0 0 5.5px #3b3b3b;cursor:pointer;min-height:120px;text-align:left;font-size:max(13px,3.7cqw);line-height:1.75}
+.idlg .name{position:absolute;top:-14px;left:16px;background:var(--y);color:#000;font-weight:700;font-size:14px;padding:3px 12px;border-radius:6px}
+.idlg p{margin:0 0 10px}.idlg p:last-child{margin-bottom:0}
+.idlg ul{margin:0 0 10px;padding-left:1.2em}.idlg li{margin:0 0 6px}
+.idlg .go{color:var(--y);font-weight:700}
+.idlg .ihead{margin:0 0 12px;text-align:center;color:var(--y);font-weight:900;font-size:max(15px,4.3cqw);letter-spacing:.06em}
+.idlg .tri{position:absolute;right:14px;bottom:6px;color:var(--y);font-size:12px;opacity:0}
+.idlg.wait .tri{opacity:1;animation:blink 1s steps(2) infinite}
+.idlg .caret::after{content:"▍";color:var(--y);animation:blink 1s steps(2) infinite}
+.home .ip.show .idlg{animation:ipop .45s cubic-bezier(.3,1.35,.5,1) both}
+@keyframes ipop{0%{opacity:0;transform:translateY(14px) scale(.96)}100%{opacity:1;transform:none}}
+#s-open .in-cta{margin:7cqw 0 0;width:56cqw;min-height:10.5cqw;font-size:5.4cqw;letter-spacing:.08em}
+.ilink{margin-top:3cqw;background:none;border:0;font:inherit;font-size:14px;text-decoration:underline;color:#333;cursor:pointer;padding:6px 10px}
+/* recommendations */
+.arts{display:grid;gap:10px;margin-top:12px}
+.art{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1.5px solid var(--ink);border-radius:14px;background:var(--bg);color:var(--ink);text-decoration:none}
+.art .tx{flex:1;display:flex;flex-direction:column;gap:3px}.art small{font-size:11.5px;font-weight:700;color:var(--yink)}
+.art b{font-size:14.5px;line-height:1.5}
+.art span{flex:none;font-size:12.5px;font-weight:700;background:#000;color:#fff;border-radius:999px;padding:6px 10px;white-space:nowrap}
+.acts{display:grid;gap:10px;margin-top:10px}
+.art.res{background:#FFF6D6;border-color:#000}
+.art.res small{color:#6b5a00}
+.art.res .ds{font-size:12.5px;font-weight:400;color:#414141;line-height:1.5}
+.act{display:flex;flex-direction:column;border:2px solid #000;border-radius:16px;overflow:hidden;background:#fff;color:#000;text-decoration:none}
+.act .top{background:var(--y);padding:10px 12px 12px;position:relative;min-height:84px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px}
+.act .chip{align-self:flex-start;background:#000;color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px}
+.act .top b{font-size:14.5px;line-height:1.4}
+.act .bot{padding:10px 12px 12px;display:flex;flex-direction:column;gap:8px;flex:1}
+.act .bot small{font-size:12px;line-height:1.55;color:#414141;flex:1}
+.act .bot span{align-self:flex-start;font-size:12.5px;font-weight:700;border-bottom:2px solid #000}
+.act.full{grid-column:1/-1}
+/* homepage v1222 */
+#s-open .home{position:relative;width:min(100%,430px);margin:0 auto;container-type:inline-size;filter:drop-shadow(0 10px 18px rgba(0,0,0,.12))}
+.home-bg{display:block;width:100%;height:auto}
+.home-in{position:absolute;left:0;right:0;top:17.5%;bottom:3%;display:flex;flex-direction:column;align-items:center;text-align:center;color:#000}
+.home-logo{align-self:flex-start;margin-left:9cqw;width:24cqw;height:auto}
+.home-title{margin:1cqw 0 0;line-height:0}.home-title img{width:64.8cqw;height:auto}
+.home-tag{margin:4cqw 0 0;font-weight:900;font-size:5.6cqw;letter-spacing:.06em}
+.home-tag::before,.home-tag::after{content:"";display:inline-block;width:.5cqw;height:5.2cqw;background:#000;vertical-align:-0.6cqw;margin:0 2.6cqw}
+.home-sub{margin:3.4cqw 0 0;font-size:3.7cqw;line-height:1.7;color:#333}
+#s-open .home-cta{margin:3.5cqw 0 0;width:56cqw;min-height:10.5cqw;font-size:5.8cqw;letter-spacing:.1em}
+.home-walk{position:relative;width:78cqw;margin-top:auto;padding-top:6.5cqw}
+.home-in::after{content:"";flex:0 0 0}
+.home-walk .walkimg{display:block;width:100%;height:auto}
+.hbub{position:absolute;top:0;width:6.6cqw;animation:bubfloat 3.2s ease-in-out infinite;animation-delay:calc(var(--d) * -1)}
+.hbub img{display:block;width:100%;height:auto;transform-origin:20% 100%;transform:scale(0);animation:bubpop 8s var(--d) infinite;filter:invert(.62)}
+@keyframes bubfloat{0%,100%{translate:0 0}50%{translate:0 -1.4cqw}}
+@keyframes bubpop{
+ 0%{transform:scale(0)}
+ 4%{transform:scale(1.22,.82)}
+ 6.5%{transform:scale(.86,1.14)}
+ 9%{transform:scale(1.07,.95)}
+ 11.5%{transform:scale(.97,1.03)}
+ 14%,30%{transform:scale(1)}
+ 32.5%{transform:scale(1.1,.9)}
+ 36%,100%{transform:scale(0)}}
+@media (prefers-reduced-motion:reduce){.hbub img{transform:none}}
+/* v1222 review fixes */
+.cfm{border:0;border-radius:16px;padding:22px 20px 18px;width:min(88vw,340px);text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.cfm::backdrop{background:rgba(0,0,0,.45)}
+.cfm-t{font-weight:900;font-size:18px;margin:0 0 8px}.cfm-d{color:var(--mute);margin:0 0 16px;font-size:14px}
+.cfm-b{display:flex;gap:10px}.cfm-b .sbtn{flex:1;margin:0}.cfm-b .sbtn.pri{background:var(--y);color:#000;border-color:var(--y)}
+.fld.bad input{border-color:#C62828;box-shadow:0 0 0 1px #C62828}
+.err{font-size:14px!important;margin-top:4px}
+.more{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:6;background:#000;color:#fff;border:0;border-radius:999px;padding:8px 16px;font:inherit;font-size:14px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer}
+.day{background:transparent!important;border:0!important;border-radius:0;box-shadow:none;border-bottom:3px solid transparent!important;padding-bottom:5px}
+.day{border-bottom:0!important}
+.day.now{background:var(--y)!important;border-radius:12px;color:#000}
+.day.now i{color:#000}
+.sum a{color:var(--ink);font-weight:700}
+@media (orientation:landscape) and (max-height:520px){.cal,.bar{position:static}.more{display:none}}
+@media print{.bar,.cal,.more,#again,#pdf,#copy,.soc,.proto,details:not(#report),.course,.cases,textarea{display:none!important}details#report{display:block}details#report>*{display:block}body{background:#fff}}
+/* intro */
+#s-intro{background:#F6F1EA;padding:20px 16px 28px;align-items:center}
+.intro{width:min(100%,420px);background:#fff;border-radius:6px;padding:26px 22px 28px;box-shadow:0 8px 18px rgba(0,0,0,.08);font-size:15px;line-height:1.8;color:#111}
+.intro p{margin:0 0 12px}
+.in-hi{font-size:14px;color:#555}
+.in-h{margin:0 0 14px;font-size:24px;font-weight:900;line-height:1.35;letter-spacing:.02em}
+.in-tips{background:#F6F1EA;border-left:4px solid var(--y);padding:12px 14px;margin:6px 0 16px;font-size:14px;line-height:1.7}
+.in-tips ul{margin:6px 0 0;padding-left:1.2em}
+.in-tips li{margin:2px 0}
+.in-go{font-weight:700}
+.intro .in-cta{display:block;margin:18px auto 0;width:86%;font-size:20px}
 /* cover: tall tear-off calendar */
 #s-open{background:#F6F1EA;padding:20px 16px 28px;align-items:center}
 .tallcal{width:min(100%,380px);container-type:inline-size;filter:drop-shadow(0 10px 18px rgba(0,0,0,.16))}
 .tc-top{display:block;width:100%;height:auto}
 .tc-body{margin:0 5.26% 0 5.35%;background:#F1F1F1;padding:4cqw 6cqw 7cqw;display:flex;flex-direction:column;align-items:center;text-align:center;color:#000}
-.tc-logo{width:84%;height:auto;margin-top:2cqw}
+.tc-title{margin:3cqw 0 0;font-weight:900;font-size:clamp(34px,12.5cqw,50px);line-height:1.1;letter-spacing:.02em;white-space:nowrap}
+.tc-tag{margin:2.5cqw 0 0;padding:1.2cqw 4cqw;background:#000;color:#fff;font-weight:700;font-size:clamp(14px,4.6cqw,18px);letter-spacing:.12em}
 .tc-walk{width:92%;height:auto;margin:8cqw 0 4cqw}
 .tc-sub{margin:0;font-size:clamp(14px,4.2cqw,16px);line-height:1.7}
 .tc-cta{margin:6cqw 0 0;width:72%;min-height:56px;border:0;border-radius:999px;font:inherit;font-weight:900;font-size:clamp(20px,6.6cqw,26px);letter-spacing:.06em;cursor:pointer;background:var(--y);color:#000;animation:breathe 2.4s ease-in-out infinite}
 .tc-cta:focus-visible{outline:3px solid #000;outline-offset:4px}
 @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
-.tc-blab{width:9%;height:auto;margin-top:8cqw}
+.tc-blab{width:42%;height:auto;margin-top:8cqw}
 .soc{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
 .soc a{width:38px;height:38px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:900;font-size:15px;text-decoration:none;font-family:Arial,"Noto Sans TC",sans-serif}
 .soc a[data-s="line"]{font-size:11px}
@@ -239,12 +368,20 @@ h3{font-size:18px;margin:28px 0 10px;font-weight:900}
 .case span{font-size:13px;font-weight:700;color:var(--yink)}
 .case:focus-visible{outline:3px solid var(--y);outline-offset:2px}
 .mblock{border-top:1px solid var(--line);padding-top:6px;margin-top:10px}
-.mail .mg{font-weight:700;font-size:13px;color:var(--yink);margin:8px 0 2px}
+.mail .mrec{padding-left:18px;margin:6px 0}.mail .mrec li{margin:0 0 8px}.mail .mg{font-weight:700;font-size:13px;color:var(--yink);margin:8px 0 2px}
 .mail .mnone{font-size:13px;color:var(--mute);margin:2px 0}
 .mail ol{margin:0;padding-left:1.4em}.mail li{margin:3px 0}
 /* chat */
 #s-q{background:light-dark(#F7F6F4,#0d0d0d)}
 .chat{display:flex;flex-direction:column;gap:12px}
+#cur{display:flex;flex-direction:column;gap:12px}
+#cur:empty{display:none}
+.cal-h{align-items:center}.cal-h .hlogo{height:34px;width:auto;flex:none}
+:root[data-theme=dark] .cal-h .hlogo{filter:invert(1)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .cal-h .hlogo{filter:invert(1)}}
+.progrow{display:flex;align-items:center;gap:10px;margin-top:10px}.progrow #calnote{font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.prog{flex:1;height:6px;border-radius:99px;background:var(--soft);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--y);border-radius:99px;transition:width .4s ease}
 .msg{display:flex;gap:10px;align-items:flex-end;scroll-margin-top:130px}
 .msg .av{width:54px;height:54px;border-radius:50%;flex:none}
 .msg .col{max-width:82%}
@@ -271,7 +408,7 @@ h3{font-size:18px;margin:28px 0 10px;font-weight:900}
 /* form */
 .lead{display:grid;gap:14px;margin-top:6px}
 .fld label{display:block;font-weight:700;font-size:15px;margin-bottom:4px}
-.fld input[type=text],.fld input[type=email],.fld select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;min-height:48px}
+.fld input[type=text],.fld input[type=email],.fld input[type=tel],.fld select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;min-height:48px}
 .fld input:focus-visible,.fld select:focus-visible{outline:3px solid var(--y);outline-offset:1px;border-color:var(--ink)}
 .err{display:block;color:light-dark(#8C1D20,#FF7C7F);font-size:13px;min-height:0}
 .privacy{margin-top:10px;border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;max-height:240px;overflow:auto;font-size:13px;line-height:1.65;color:var(--mute);background:var(--soft)}
@@ -298,6 +435,13 @@ h3{font-size:18px;margin:28px 0 10px;font-weight:900}
 .rdesc{font-size:17px;margin:20px 0 0}
 .trust{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .trust li{display:grid;grid-template-columns:40px 1fr 30px 5.2em 3em;align-items:center;gap:8px;padding:6px 10px;background:var(--soft);border-radius:12px}
+.shimg{width:100%;max-width:340px;display:block;margin:0 auto 10px;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.12);aspect-ratio:1}
+.share{display:block!important}
+.shnote{font-size:13px;color:var(--mute);margin:8px 0 0}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#000;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:20;max-width:86vw;text-align:center}
+.trust li.hi{background:#FCE49A;color:#000}
+.trust li.hi b,.trust li.hi .lv{color:#000}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .soc a[style*="#000"]{box-shadow:0 0 0 1.5px #fff}}.trust li.hi .pct{color:#333}
 .trust img.tav{width:40px;height:40px;border-radius:50%;justify-self:center}
 .trust b{font-size:15px}
 .heart{width:28px;height:28px}
@@ -310,7 +454,7 @@ h3{font-size:18px;margin:28px 0 10px;font-weight:900}
 .yiji h4{margin:0 0 6px;font-size:18px;font-weight:900;color:light-dark(#8C1D20,#FF7C7F);text-align:center}
 .yiji ul{margin:0;padding-left:1.1em;font-size:14px}
 .yiji li{margin-bottom:6px}.yiji small{display:block;color:var(--mute);font-size:13px}
-.cta{display:flex;align-items:center;justify-content:center;min-height:52px;margin-top:20px;border-radius:999px;background:#000;color:#fff;font-weight:700;text-decoration:none}
+.cta{display:flex;align-items:center;justify-content:center;min-height:52px;margin-top:20px;border-radius:999px;background:var(--y);color:#000;font-weight:700;text-decoration:none}
 :root[data-theme=dark] .cta{background:var(--y);color:#000}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .cta{background:var(--y);color:#000}}
 .cta-note{font-size:12px;color:var(--mute);text-align:center;margin:6px 0 0}
@@ -333,45 +477,62 @@ td{padding:5px 4px;border-bottom:1px solid var(--line)}td:last-child{text-align:
 .bar[hidden]{display:none}
 .bar{position:sticky;bottom:0;z-index:5;background:var(--bg);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:10px}
 .btn{font:inherit;font-weight:700;border-radius:999px;min-height:48px;padding:0 22px;cursor:pointer;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink)}
-.btn.pri{flex:1;background:#000;color:#fff;border-color:#000}
+.btn.pri{flex:1;background:var(--y);color:#000;border-color:var(--y)}
 :root[data-theme=dark] .btn.pri{background:var(--y);color:#000;border-color:var(--y)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.pri{background:var(--y);color:#000;border-color:var(--y)}}
 .btn:disabled{opacity:.35;cursor:not-allowed}
 .btn:focus-visible,.sbtn:focus-visible,.cta:focus-visible{outline:3px solid var(--y);outline-offset:2px}
 .btn[hidden]{display:none}
 .demo{font:inherit;font-size:12px;color:var(--mute);background:none;border:0;text-decoration:underline;cursor:pointer;margin:10px auto 0;display:block;min-height:32px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.dc .circ span,.dc .yi,.dc .who,.dc .fig{opacity:1}}
+@media (prefers-reduced-motion:reduce){.repbox .flipsheet{display:none}*,*::before,*::after{animation:none!important;transition:none!important}.dc .circ span,.dc .yi,.dc .who,.dc .fig{opacity:1}}
 </style>
 </head>
 <body>
 <div class="app">
   <div class="cal" id="cal" hidden>
-    <div class="cal-h"><b>這一週的行程</b><span id="calnote"></span></div>
+    <div class="cal-h"><b>ESG 會客室｜測測企業的永續準備度</b><img class="hlogo" src="img/qia-logo-en.png" alt="B Lab Taiwan"></div>
     <div class="days" id="days"></div>
+    <div class="progrow"><div class="prog" role="progressbar" aria-label="作答進度" aria-valuemin="0" id="prog"><i id="progbar"></i></div><span id="calnote"></span></div>
   </div>
   <main>
     <section class="scr on" id="s-open">
-      <div class="tallcal">
-        <img class="tc-top" src="img/cal-top.webp" alt="">
-        <div class="tc-body">
-          <img class="tc-logo" src="img/quiz-logo.webp" alt="這週有人來敲門">
-          <img class="tc-walk" src="img/walk.webp" alt="五位訪客">
-          <p class="tc-sub">新的一週開始了！行事曆上滿滿的，<br>這週有好幾位訪客要來公司坐坐。</p>
-          <button class="tc-cta" id="start" type="button">看看誰來了？</button>
-          <img class="tc-blab" src="img/blab-logo.png" alt="B Lab">
+      <div class="home">
+        <img class="home-bg" src="img/home-bg.webp" alt="">
+        <div class="home-under" id="intro">
+          <img class="home-logo" src="img/qia-logo-h.png" alt="B Lab Taiwan B型企業協會">
+          <div class="ip" id="ip1">
+            <div class="idlg" id="idlg1" role="button" tabindex="0" aria-live="polite"><div class="itxt" id="itxt1"></div><span class="tri">▼</span></div>
+            <button class="tc-cta in-cta" id="inext" type="button">繼續</button>
+          </div>
+          <div class="ip" id="ip2" hidden>
+            <div class="idlg" id="idlg2" role="button" tabindex="0" aria-live="polite"><p class="ihead">填答前的小提醒</p><div class="itxt" id="itxt2"></div></div>
+            <button class="tc-cta in-cta" id="greet" type="button">迎接第一位訪客</button>
+            <button class="ilink" id="iprev" type="button">上一頁</button>
+          </div>
         </div>
+        <div class="home-top" id="hometop">
+        <div class="home-in">
+          <img class="home-logo" src="img/qia-logo-h.png" alt="B Lab Taiwan B型企業協會">
+          <h1 class="home-title"><img src="img/home-title.webp" alt="ESG 會客室"></h1>
+          <p class="home-tag">測測企業的永續準備度</p>
+          <p class="home-sub">新的一週開始了！行事曆上滿滿的，<br>這週有好幾位訪客要來公司坐坐。</p>
+          <button class="tc-cta home-cta" id="start" type="button">看看誰來了？</button>
+          <div class="home-walk"><img class="walkimg" src="img/walk.webp" alt="五位訪客"><span class="hbub" style="left:15.6%;--d:0.4s"><img src="img/bubble.webp" alt=""></span><span class="hbub" style="left:35.0%;--d:3.6s"><img src="img/bubble.webp" alt=""></span><span class="hbub" style="left:53.5%;--d:1.9s"><img src="img/bubble.webp" alt=""></span><span class="hbub" style="left:72.4%;--d:5.8s"><img src="img/bubble.webp" alt=""></span><span class="hbub" style="left:92.5%;--d:7.2s"><img src="img/bubble.webp" alt=""></span></div>
+        </div>
+        </div>
+        <svg class="home-flap" id="homeflap" aria-hidden="true"></svg>
       </div>
     </section>
     <section class="scr" id="s-day" aria-live="polite"><div class="dwrap" id="dwrap"></div></section>
     <section class="scr" id="s-stage">
-      <div class="scene2" id="sfig"><img id="sfigimg" src="geo/01.webp" alt=""><p class="nar" id="nar" aria-live="polite"></p></div>
+      <div class="scene2" id="sfig"><img id="sfigimg" src="geo/01.webp" alt=""><div class="sbubs" id="sbubs" aria-hidden="true"><span class="hbub" style="left:16%;top:6%;--d:.6s"><img src="img/bubble.webp" alt=""></span><span class="hbub" style="left:60%;top:-7%;--d:3.2s"><img src="img/bubble.webp" alt=""></span><span class="hbub" style="left:72%;top:16%;--d:5.6s"><img src="img/bubble.webp" alt=""></span></div><p class="nar" id="nar" aria-live="polite"></p></div>
       <div class="dlg" id="dlg" role="button" tabindex="0" aria-live="polite"><span class="name" id="dlgname"></span><p id="dlgtxt"></p><span class="tri">▼</span></div>
     </section>
     <section class="scr" id="s-q">
       <div class="chat" id="chat" aria-live="polite"></div>
       <div class="reply" id="reply">
         <p class="rlab" id="rlab">你的回答</p>
-        <p class="hint" id="qh" hidden>可以選多項，選好後按「下一題」。</p>
+        <p class="hint" id="qh" hidden>可以選多項，選好後按「繼續」。</p>
         <div class="opts" id="opts" role="group" aria-label="回答選項"></div>
       </div>
     </section>
@@ -385,83 +546,81 @@ td{padding:5px 4px;border-bottom:1px solid var(--line)}td:last-child{text-align:
       <p class="wk-text">五位訪客各自帶著對你們的印象回去。<br>回頭看看這一週，大家眼中的你們是什麼樣子？</p>
     </section>
     <section class="scr" id="s-form">
-      <h2>看結果之前，留下聯絡資料</h2>
-      <p style="margin:-8px 0 8px">留下資料後，就能看到你們公司的結果。</p>
+      <h2>最後一步，結果馬上揭曉</h2>
+      <p style="margin:-8px 0 8px">留下聯絡資訊，就能看到公司的代表字；完整報告也會寄到你的信箱，方便和團隊一起討論。</p>
       <form class="lead" id="lead" novalidate onsubmit="return false">
-        <div class="fld"><label for="f-name">姓名</label><input type="text" id="f-name" name="name" autocomplete="name"><span class="err"></span></div>
         <div class="fld"><label for="f-company">公司名稱</label><input type="text" id="f-company" name="company" autocomplete="organization"><span class="err"></span></div>
+        <div class="fld"><label for="f-taxid">統一編號</label><input type="text" id="f-taxid" name="taxid" inputmode="numeric" maxlength="8" pattern="[0-9]{8}" autocomplete="off"><span class="err"></span></div>
+        <div class="fld"><label for="f-name">姓名</label><input type="text" id="f-name" name="name" autocomplete="name"><span class="err"></span></div>
         <div class="fld"><label for="f-title">職稱</label><input type="text" id="f-title" name="title" autocomplete="organization-title"><span class="err"></span></div>
         <div class="fld"><label for="f-email">Email</label><input type="email" id="f-email" name="email" autocomplete="email" inputmode="email"><span class="err"></span></div>
+        <div class="fld"><label for="f-ind">企業產業別</label><select id="f-ind" name="industry"><option value="">請選擇</option><option>農林漁牧業</option><option>製造業</option><option>批發及零售業</option><option>住宿及餐飲業</option><option>資訊及通訊科技業</option><option>金融及保險業</option><option>專業及商業服務業</option><option>營建及不動產業</option><option>能源及環境服務業</option><option>運輸及物流業</option><option>教育、醫療及社會服務業</option><option>其他產業</option></select><span class="err"></span></div>
         <div class="fld">
           <label class="chk"><input type="checkbox" id="f-agree" name="agree" value="yes"><span>我同意<button type="button" class="linkbtn" id="ptoggle" aria-expanded="false" aria-controls="privacy">個人資料蒐集告知</button>的內容</span></label><span class="err"></span>
           <div class="privacy" id="privacy" hidden>
-            <p>蒐集者：台灣 B Lab 協會（正式名稱待確認，以下稱「本會」）。</p>
-            <p>蒐集目的：寄送本測驗的結果報告、提供 B Corp 相關課程與活動資訊，以及統計分析以改善服務。</p>
-            <p>個人資料類別：姓名、公司名稱、職稱、電子郵件，以及本測驗的作答結果。</p>
-            <p>利用期間：自蒐集日起至蒐集目的消失為止，或至您要求停止利用為止。</p>
-            <p>利用地區與對象：本會及受本會委託處理資料的合作單位，於中華民國境內利用。</p>
-            <p>您的權利：依個人資料保護法第 3 條，您可以請求查詢、閱覽、製給複製本、補充或更正、停止蒐集處理利用或刪除您的個人資料。聯絡信箱：（待補）。</p>
-            <p>您可以自由選擇是否提供資料；若不提供，將無法寄送完整報告。</p>
-            <p><i>此為公版草稿，正式上線前需請協會與法務確認。</i></p>
+            <p>社團法人B型企業協會B Lab Taiwan（以下稱本會）蒐集您提供的姓名、職稱、公司名稱、電子郵件及本測驗作答結果，作為建立企業評估紀錄、寄送測驗結果報告、提供適合的永續經營資源與後續聯繫，以及統計分析與服務改善之用。您的電子郵件亦將加入本會電子報寄送名單，以接收B型企業及永續經營相關資訊、課程與活動通知，您可隨時取消訂閱。</p>
+            <p>上述資料將於蒐集目的所需期間，由本會及受本會委託處理資料之服務提供者，以電子或紙本方式，於台灣及必要之資訊系統所在地處理及利用。</p>
+            <p>依《個人資料保護法》，您可透過 <a href="mailto:b@blab.tw">b@blab.tw</a> 服務信箱，依法請求查詢、閱覽、取得複製本、補充或更正、停止蒐集、處理或利用，以及刪除個人資料，亦可隨時要求停止接收推廣資訊。</p>
+            <p>上述聯絡資料為取得完整測驗結果報告所需之必填資訊，如未完整提供，將無法提交表單及取得完整測驗結果報告。</p>
           </div>
         </div>
       </form>
     </section>
     <section class="scr" id="s-result">
       <div class="rcard">
-        <div class="repbox"><img class="calimg" src="img/rep-calendar.webp" alt="">
+        <div class="repbox"><img class="calimg" src="img/rep-calendar3.webp" alt="">
+          <div class="flipsheet" aria-hidden="true"><img class="fs-logo" src="img/qia-logo-h.png" alt=""><div class="fs-cover"><img src="img/home-title.webp" alt=""><p class="home-tag fs-tag">測測企業的永續準備度</p></div></div><svg class="flipflap" aria-hidden="true"></svg>
           <p class="rep-title">【公司代表字】</p>
           <div class="rep-char" id="rc-char"></div>
           <p class="rep-name" id="rc-name"></p>
-          <div class="rep-tags" id="rc-tags"></div>
+          <p class="rep-desc" id="rc-desc"></p>
+          <img class="rep-logo" src="img/qia-logo-h.png" alt="B Lab Taiwan B型企業協會">
         </div>
       </div>
       <div class="rbody">
-        <p class="rdesc" id="r-desc"></p>
+        <p class="rdesc" id="r-desc" hidden></p>
         <h3>五位訪客的信任度</h3>
+        <p class="yinote">利害關係人的信任，是企業爭取訂單、吸引人才、取得資金與政策支持的基礎。以下為五位訪客對貴公司的信任程度結果。</p>
         <ul class="trust" id="r-trust"></ul>
-        
-        <h3>重點摘要</h3>
-        <ul class="sum" id="r-sum"></ul>
         <h3>公司「宜」</h3>
-        <p class="yinote">挑出你們已經起步、再往前一步就能看到成果的事。可以優先安排，也最容易讓利害關係人感受到改變。</p>
+        <p class="yinote">挑出你們已經起步、再往前一步就能看到成果的事。可以優先安排，也最容易讓利害關係人感受到改變。<span id="r-mailnote"></span></p>
         <div class="yibox"><span class="yitag">宜</span><ul id="r-yi"></ul></div>
-        <h3>你們已經做得不錯的</h3>
-        <ul class="sum" id="r-good"></ul>
-        <h3>依照你的結果推薦</h3>
-        <a class="course" href="https://businessforgood.asia/activity/" target="_blank" rel="noopener">
-          <div class="thumb"><img src="img/walk.webp" alt=""><span class="chip">BFG 課程</span></div>
-          <div class="meta2"><b id="c-title">從「社會與人才」開始的下一步</b><span>點擊前往 BFG 課程與活動頁</span></div>
-        </a>
-        
-        <h3>看看其他企業都怎麼做</h3>
-        <div class="cases" id="r-cases"></div>
+        <ul class="sum" id="r-good" hidden></ul>
+        <h3>依照你的結果推薦（文章＆行動資源）</h3>
+        <div class="arts" id="r-arts"></div>
+        <div class="acts" id="r-acts"></div>
         <h3>分享你的結果</h3>
         <div class="share">
-          <div class="repbox mini2" aria-hidden="true"><img class="calimg" src="img/rep-calendar.webp" alt=""><p class="rep-title">【公司代表字】</p><div class="rep-char js-char"></div><p class="rep-name js-name"></p><div class="rep-tags js-tags"></div></div>
-          <div><textarea id="share-txt" aria-label="分享文字"></textarea><button class="sbtn" type="button" id="copy">複製分享文字</button>
+          <img class="shimg" id="shimg" alt="分享圖片預覽：公司代表字">
+          <div><textarea id="share-txt" aria-label="分享文字"></textarea><button class="sbtn" type="button" id="copy">複製分享文字</button> <button class="sbtn" type="button" id="dlimg">下載分享圖片</button>
             <div class="soc" aria-label="分享到社群">
               <a data-s="line" href="#" target="_blank" rel="noopener" aria-label="分享到 LINE" style="--c:#06C755">LINE</a>
               <a data-s="fb" href="#" target="_blank" rel="noopener" aria-label="分享到 Facebook" style="--c:#1877F2">f</a>
-              <a data-s="threads" href="#" target="_blank" rel="noopener" aria-label="分享到 Threads" style="--c:#000">@</a>
+              <a data-s="threads" href="#" target="_blank" rel="noopener" aria-label="分享到 Threads" style="--c:#000"><svg viewBox="0 0 24 24" width="18" height="18" fill="#fff" aria-hidden="true"><path d="M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z"/></svg></a>
               <a data-s="li" href="#" target="_blank" rel="noopener" aria-label="分享到 LinkedIn" style="--c:#0A66C2">in</a>
               <a data-s="x" href="#" target="_blank" rel="noopener" aria-label="分享到 X" style="--c:#000">X</a>
-            </div></div>
+            </div><p class="shnote">按社群按鈕，貼文會自動帶出你的代表字圖卡。發到 Instagram 時，請先下載圖片再上傳。</p></div>
         </div>
-        <details class="mailnote"><summary>查看完整報告</summary><div class="mail" id="r-mail"></div></details>
-        <table id="r-dbg" hidden></table>
+        <div class="mailnote">完整報告已寄到你的信箱。原型不會真的寄出。</div>
+        <details id="report"><summary>報告信件預覽（原型）</summary><div class="mail" id="r-mail"></div></details>
+        <details hidden><summary>原型檢視：計分明細（正式版不顯示）</summary><table id="r-dbg"></table></details>
         <button class="sbtn" type="button" id="again" style="width:100%;margin-top:20px">重新體驗</button>
       </div>
     </section>
   </main>
+  <dialog class="cfm" id="cfm"><p class="cfm-t" id="cfm-t">確定要重新開始嗎？</p><p class="cfm-d" id="cfm-d">目前的結果會清除，無法復原。</p><div class="cfm-b"><button class="sbtn" type="button" id="cfm-no">取消</button><button class="sbtn pri" type="button" id="cfm-yes">重新開始</button></div></dialog>
+  <button class="more" id="more" type="button" hidden></button>
   <div class="bar">
     <button class="btn" id="back" type="button" hidden>上一步</button>
     <button class="btn pri" id="next" type="button">開始這一週</button>
   </div>
+  <button class="demo" id="demo" type="button">原型捷徑：隨機作答，直接跳到留資料</button>
 </div>
+<script src="site.js"></script>
 <script src="qdata.js"></script>
 <script src="chat.js"></script>
 <script src="glyphs.js"></script>
+<script src="recs.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
